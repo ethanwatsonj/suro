@@ -57,9 +57,12 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = React.useState(false)
   const pathname = usePathname()
 
-  React.useEffect(() => {
+  // Close the mobile menu on any route change, including back and forward.
+  const [lastPathname, setLastPathname] = React.useState(pathname)
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname)
     setOpen(false)
-  }, [pathname])
+  }
 
   return (
     <div className="min-h-svh lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
