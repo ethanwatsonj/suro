@@ -4,7 +4,7 @@
   "title": "Switch",
   "description": "Binary preference control.",
   "registryDependencies": [
-    "@andy/theme"
+    "@suro/theme"
   ],
   "files": [
     {

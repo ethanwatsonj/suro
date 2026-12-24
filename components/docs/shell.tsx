@@ -112,7 +112,15 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
           </div>
         ) : null}
 
-        <main className="px-6 py-10 lg:px-12 lg:py-14">{children}</main>
+        <main
+          className={cn(
+            pathname === "/"
+              ? "min-h-0 flex-1 p-0"
+              : "px-6 py-10 lg:px-12 lg:py-14"
+          )}
+        >
+          {children}
+        </main>
       </div>
     </div>
   )

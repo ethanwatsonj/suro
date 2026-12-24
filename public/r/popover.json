@@ -4,7 +4,7 @@
   "title": "Popover",
   "description": "Floating content anchored to a trigger.",
   "registryDependencies": [
-    "@andy/theme"
+    "@suro/theme"
   ],
   "files": [
     {

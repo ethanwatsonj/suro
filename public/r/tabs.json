@@ -4,7 +4,7 @@
   "title": "Tabs",
   "description": "Peer views. Triggers always live in TabsList.",
   "registryDependencies": [
-    "@andy/theme"
+    "@suro/theme"
   ],
   "files": [
     {

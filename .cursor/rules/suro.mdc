@@ -1,10 +1,10 @@
 ---
-description: Andy design system — tokens, principles, and component rules for this repo and any project that installs @andy.
+description: Suro design system — tokens, principles, and component rules for this repo and any project that installs @suro.
 globs: **/*.{tsx,ts,css}
 alwaysApply: true
 ---
 
-# Andy
+# Suro
 
 Personal design system. Headless Base UI + shadcn, Geist type, Linear craft. Tokens come from Grabbit.
 

@@ -1,12 +1,12 @@
-# Andy
+# Suro
 
 > A personal design system. Headless React, Geist type, Linear craft.
 
 ## Install in other projects
 
 ```bash
-npx shadcn@latest registry add @andy=https://andy.vercel.app/r/{name}.json
-npx shadcn@latest add @andy/theme @andy/button
+npx shadcn@latest registry add @suro=https://YOUR_DOMAIN/r/{name}.json
+npx shadcn@latest add @suro/theme @suro/button
 ```
 
 ## Principles
