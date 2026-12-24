@@ -4,7 +4,7 @@
   "title": "Input",
   "description": "Compact 32px text field.",
   "registryDependencies": [
-    "@andy/theme"
+    "@suro/theme"
   ],
   "files": [
     {

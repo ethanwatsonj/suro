@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "theme",
-  "title": "Andy theme",
+  "title": "Suro theme",
   "description": "Grabbit-derived tokens: 10-tint palettes, Geist type roles, 4pt spacing, three radii.",
   "cssVars": {
     "light": {

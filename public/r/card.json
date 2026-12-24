@@ -4,7 +4,7 @@
   "title": "Card",
   "description": "Quiet content surface. Full header / content / footer composition.",
   "registryDependencies": [
-    "@andy/theme"
+    "@suro/theme"
   ],
   "files": [
     {

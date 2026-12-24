@@ -54,7 +54,7 @@ const principles = [
   },
   {
     title: "Tokens over one-offs",
-    source: "Andy",
+    source: "Suro",
     body: "If you need a new color, name a semantic. Do not reach into the palette from a screen. Headless structure, one theme.",
   },
 ]

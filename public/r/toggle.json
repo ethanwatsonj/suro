@@ -4,7 +4,7 @@
   "title": "Toggle",
   "description": "Pressed state is muted, not primary.",
   "registryDependencies": [
-    "@andy/theme"
+    "@suro/theme"
   ],
   "files": [
     {

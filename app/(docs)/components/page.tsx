@@ -11,7 +11,7 @@ export default function ComponentsPage() {
   return (
     <DocsPage
       title="Components"
-      description="Headless Base UI, Andy tokens. Copy them into other projects through the registry."
+      description="Headless Base UI, Suro tokens. Copy them into other projects through the registry."
     >
       <ComponentGallery />
     </DocsPage>

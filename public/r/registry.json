@@ -1,12 +1,12 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "andy",
-  "homepage": "https://andy.vercel.app",
+  "name": "suro",
+  "homepage": "https://YOUR_DOMAIN",
   "items": [
     {
       "name": "theme",
       "type": "registry:theme",
-      "title": "Andy theme",
+      "title": "Suro theme",
       "description": "Grabbit-derived tokens: 10-tint palettes, Geist type roles, 4pt spacing, three radii.",
       "cssVars": {
         "light": {
@@ -84,7 +84,7 @@
     {
       "name": "tokens",
       "type": "registry:lib",
-      "title": "Andy tokens",
+      "title": "Suro tokens",
       "description": "Programmatic palettes, type scale, spacing, radius, and motion.",
       "files": [
         {
@@ -98,7 +98,7 @@
       "type": "registry:ui",
       "title": "Button",
       "description": "Primary is blue 700. Secondary is a soft bordered fill.",
-      "registryDependencies": ["@andy/theme"],
+      "registryDependencies": ["@suro/theme"],
       "files": [{ "path": "components/ui/button.tsx", "type": "registry:ui" }]
     },
     {
@@ -106,7 +106,7 @@
       "type": "registry:ui",
       "title": "Input",
       "description": "Compact 32px text field.",
-      "registryDependencies": ["@andy/theme"],
+      "registryDependencies": ["@suro/theme"],
       "files": [{ "path": "components/ui/input.tsx", "type": "registry:ui" }]
     },
     {
@@ -114,7 +114,7 @@
       "type": "registry:ui",
       "title": "Textarea",
       "description": "Multi-line input with the same chrome as Input.",
-      "registryDependencies": ["@andy/theme"],
+      "registryDependencies": ["@suro/theme"],
       "files": [{ "path": "components/ui/textarea.tsx", "type": "registry:ui" }]
     },
     {
@@ -129,7 +129,7 @@
       "type": "registry:ui",
       "title": "Field",
       "description": "Form layout primitives. Use FieldGroup + Field, never ad-hoc stacks.",
-      "registryDependencies": ["@andy/label", "@andy/separator"],
+      "registryDependencies": ["@suro/label", "@suro/separator"],
       "files": [{ "path": "components/ui/field.tsx", "type": "registry:ui" }]
     },
     {
@@ -137,7 +137,7 @@
       "type": "registry:ui",
       "title": "Checkbox",
       "description": "Checked state uses primary fill.",
-      "registryDependencies": ["@andy/theme"],
+      "registryDependencies": ["@suro/theme"],
       "files": [{ "path": "components/ui/checkbox.tsx", "type": "registry:ui" }]
     },
     {
@@ -145,7 +145,7 @@
       "type": "registry:ui",
       "title": "Switch",
       "description": "Binary preference control.",
-      "registryDependencies": ["@andy/theme"],
+      "registryDependencies": ["@suro/theme"],
       "files": [{ "path": "components/ui/switch.tsx", "type": "registry:ui" }]
     },
     {
@@ -153,7 +153,7 @@
       "type": "registry:ui",
       "title": "Toggle",
       "description": "Pressed state is muted, not primary.",
-      "registryDependencies": ["@andy/theme"],
+      "registryDependencies": ["@suro/theme"],
       "files": [{ "path": "components/ui/toggle.tsx", "type": "registry:ui" }]
     },
     {
@@ -161,7 +161,7 @@
       "type": "registry:ui",
       "title": "Badge",
       "description": "Short status and metadata.",
-      "registryDependencies": ["@andy/theme"],
+      "registryDependencies": ["@suro/theme"],
       "files": [{ "path": "components/ui/badge.tsx", "type": "registry:ui" }]
     },
     {
@@ -169,7 +169,7 @@
       "type": "registry:ui",
       "title": "Card",
       "description": "Quiet content surface. Full header / content / footer composition.",
-      "registryDependencies": ["@andy/theme"],
+      "registryDependencies": ["@suro/theme"],
       "files": [{ "path": "components/ui/card.tsx", "type": "registry:ui" }]
     },
     {
@@ -184,7 +184,7 @@
       "type": "registry:ui",
       "title": "Tabs",
       "description": "Peer views. Triggers always live in TabsList.",
-      "registryDependencies": ["@andy/theme"],
+      "registryDependencies": ["@suro/theme"],
       "files": [{ "path": "components/ui/tabs.tsx", "type": "registry:ui" }]
     },
     {
@@ -192,7 +192,7 @@
       "type": "registry:ui",
       "title": "Dialog",
       "description": "Modal overlay. Always include a title.",
-      "registryDependencies": ["@andy/theme", "@andy/button"],
+      "registryDependencies": ["@suro/theme", "@suro/button"],
       "files": [{ "path": "components/ui/dialog.tsx", "type": "registry:ui" }]
     },
     {
@@ -200,7 +200,7 @@
       "type": "registry:ui",
       "title": "Dropdown Menu",
       "description": "Soft elevated menu. Items stay in a Group.",
-      "registryDependencies": ["@andy/theme"],
+      "registryDependencies": ["@suro/theme"],
       "files": [{ "path": "components/ui/dropdown-menu.tsx", "type": "registry:ui" }]
     },
     {
@@ -208,7 +208,7 @@
       "type": "registry:ui",
       "title": "Tooltip",
       "description": "Short label for icon-only chrome.",
-      "registryDependencies": ["@andy/theme"],
+      "registryDependencies": ["@suro/theme"],
       "files": [{ "path": "components/ui/tooltip.tsx", "type": "registry:ui" }]
     },
     {
@@ -216,7 +216,7 @@
       "type": "registry:ui",
       "title": "Popover",
       "description": "Floating content anchored to a trigger.",
-      "registryDependencies": ["@andy/theme"],
+      "registryDependencies": ["@suro/theme"],
       "files": [{ "path": "components/ui/popover.tsx", "type": "registry:ui" }]
     },
     {
@@ -232,7 +232,7 @@
       "title": "Toast",
       "description": "Quiet confirmation toasts.",
       "dependencies": ["sonner", "next-themes"],
-      "registryDependencies": ["@andy/theme"],
+      "registryDependencies": ["@suro/theme"],
       "files": [{ "path": "components/ui/sonner.tsx", "type": "registry:ui" }]
     },
     {

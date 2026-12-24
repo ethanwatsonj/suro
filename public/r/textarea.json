@@ -4,7 +4,7 @@
   "title": "Textarea",
   "description": "Multi-line input with the same chrome as Input.",
   "registryDependencies": [
-    "@andy/theme"
+    "@suro/theme"
   ],
   "files": [
     {

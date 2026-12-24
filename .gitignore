@@ -35,8 +35,6 @@ pnpm-debug.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# leftover scaffold
-/andy
 node_modules/
 .next/
 .env

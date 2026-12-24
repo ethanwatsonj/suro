@@ -4,8 +4,8 @@
   "title": "Field",
   "description": "Form layout primitives. Use FieldGroup + Field, never ad-hoc stacks.",
   "registryDependencies": [
-    "@andy/label",
-    "@andy/separator"
+    "@suro/label",
+    "@suro/separator"
   ],
   "files": [
     {

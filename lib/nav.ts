@@ -31,7 +31,7 @@ export const navigation: NavGroup[] = [
   {
     title: "Get started",
     items: [
-      { href: "/", title: "Introduction" },
+      { href: "/", title: "Home" },
       { href: "/install", title: "Install" },
     ],
   },

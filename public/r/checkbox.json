@@ -4,7 +4,7 @@
   "title": "Checkbox",
   "description": "Checked state uses primary fill.",
   "registryDependencies": [
-    "@andy/theme"
+    "@suro/theme"
   ],
   "files": [
     {

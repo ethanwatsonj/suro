@@ -12,7 +12,7 @@ export default function InstallPage() {
   return (
     <DocsPage
       title="Install"
-      description="Andy is a shadcn registry. Point your other projects at this site, then add components as source."
+      description="Suro is a shadcn registry. Point your other projects at this site, then add components as source."
     >
       <DocsSection title="1. Add the registry">
         <CodeBlock
@@ -37,7 +37,7 @@ npx shadcn@latest add @${site.registryName}/button`}
         />
         <p className="text-[13px] leading-6 text-muted-foreground">
           Theme injects the Grabbit token set (10-tint palettes, semantic light/dark,
-          three radii). Components are Base UI + Tailwind — headless structure, Andy
+          three radii). Components are Base UI + Tailwind — headless structure, Suro
           visuals.
         </p>
       </DocsSection>

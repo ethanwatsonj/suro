@@ -4,8 +4,8 @@
   "title": "Dialog",
   "description": "Modal overlay. Always include a title.",
   "registryDependencies": [
-    "@andy/theme",
-    "@andy/button"
+    "@suro/theme",
+    "@suro/button"
   ],
   "files": [
     {
