@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "suro",
-  "homepage": "https://YOUR_DOMAIN",
+  "homepage": "https://suro-ten.vercel.app",
   "items": [
     {
       "name": "theme",

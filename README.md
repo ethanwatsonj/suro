@@ -23,12 +23,12 @@ npm run registry:build
 JSON is written to `public/r`. After deploy:
 
 ```bash
-npx shadcn@latest registry add @suro=https://YOUR_DOMAIN/r/{name}.json
+npx shadcn@latest registry add @suro=https://suro-ten.vercel.app/r/{name}.json
 npx shadcn@latest add @suro/theme
 npx shadcn@latest add @suro/button
 ```
 
-Set `NEXT_PUBLIC_REGISTRY_URL` on Vercel to `https://YOUR_DOMAIN/r/{name}.json`.
+If the site moves to another domain, set `NEXT_PUBLIC_REGISTRY_URL` on Vercel to `https://<domain>/r/{name}.json`.
 
 ## Stack
 
