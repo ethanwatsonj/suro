@@ -6,5 +6,5 @@ export const site = {
   registryName: "suro",
   registryUrl:
     process.env.NEXT_PUBLIC_REGISTRY_URL ??
-    "https://YOUR_DOMAIN/r/{name}.json",
+    "https://suro-ten.vercel.app/r/{name}.json",
 } as const
