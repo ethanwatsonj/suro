@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { DocsPage, DocsSection } from "@/components/docs/preview"
+import { DocsPage, DocsSection } from "@/components/docs/docs-page"
 import { typeScale } from "@/lib/tokens"
 import { cn } from "@/lib/utils"
 

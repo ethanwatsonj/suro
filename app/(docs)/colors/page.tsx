@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 
 import { ColorScales, TintLegend } from "@/components/docs/color-scale"
-import { DocsPage, DocsSection } from "@/components/docs/preview"
+import { DocsPage, DocsSection } from "@/components/docs/docs-page"
 import { gradients, semantics } from "@/lib/tokens"
 
 export const metadata: Metadata = {

@@ -26,9 +26,15 @@ npx shadcn@latest add @suro/theme @suro/button
 
 ## Foundations
 
+- Principles: `/principles`
 - Colors: `/colors`
 - Typography: Geist Sans + Geist Mono, `/typography`
 - Materials: `/materials`
-- Components: `/components`
+- Motion: `/motion`
+
+## Components
+
+- Every component on one page: `/`
+- One component: `/components/{name}`
 
 Every docs page is the source of truth. Prefer installing primitives over rewriting them.

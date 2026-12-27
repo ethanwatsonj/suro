@@ -9,9 +9,12 @@ import { cn } from "@/lib/utils"
 export function CodeBlock({
   code,
   className,
+  attached = false,
 }: {
   code: string
   className?: string
+  /** Square off the top so it sits flush under a preview. */
+  attached?: boolean
 }) {
   const [copied, setCopied] = React.useState(false)
 
@@ -23,7 +26,12 @@ export function CodeBlock({
 
   return (
     <div className={cn("group relative", className)}>
-      <pre className="overflow-x-auto rounded-xl bg-ds-neutral-1000 p-4 font-mono text-[13px] leading-relaxed text-ds-neutral-200">
+      <pre
+        className={cn(
+          "overflow-x-auto rounded-xl bg-ds-neutral-1000 p-4 font-mono text-[13px] leading-relaxed text-ds-neutral-200",
+          attached && "rounded-none"
+        )}
+      >
         <code>{code}</code>
       </pre>
       <Button

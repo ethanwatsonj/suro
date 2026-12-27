@@ -1,17 +1,17 @@
 import type { Metadata } from "next"
 
 import { CodeBlock } from "@/components/docs/code-block"
-import { DocsPage, DocsSection } from "@/components/docs/preview"
+import { DocsPage, DocsSection } from "@/components/docs/docs-page"
 import { site } from "@/lib/site"
 
 export const metadata: Metadata = {
-  title: "Install",
+  title: "Installation",
 }
 
 export default function InstallPage() {
   return (
     <DocsPage
-      title="Install"
+      title="Installation"
       description="Suro is a shadcn registry. Your project needs Tailwind v4 and a components.json from shadcn init. Point it at this site, then add components as source."
     >
       <DocsSection title="1. Add the registry">

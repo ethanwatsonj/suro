@@ -45,14 +45,14 @@ export const componentNav: NavItem[] = [
   { href: "/components/slide-up-text", title: "Slide Up Text", slug: "slide-up-text" },
 ]
 
+/** Links above the groups in the sidebar. */
+export const topNav: NavItem[] = [
+  { href: "/", title: "Home" },
+  { href: "/install", title: "Installation" },
+]
+
+/** Collapsible sidebar groups. Components are listed A to Z; Home keeps its own order. */
 export const navigation: NavGroup[] = [
-  {
-    title: "Get started",
-    items: [
-      { href: "/", title: "Home" },
-      { href: "/install", title: "Install" },
-    ],
-  },
   {
     title: "Foundations",
     items: [
@@ -65,6 +65,6 @@ export const navigation: NavGroup[] = [
   },
   {
     title: "Components",
-    items: [{ href: "/components", title: "Overview" }, ...componentNav],
+    items: [...componentNav].sort((a, b) => a.title.localeCompare(b.title, "en")),
   },
 ]

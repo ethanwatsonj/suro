@@ -28,7 +28,7 @@ export function ColorScales() {
         <div key={palette.id} className="flex flex-col gap-3">
           <div className="flex items-baseline justify-between gap-4">
             <div>
-              <h2 className="text-sm font-semibold">{palette.name}</h2>
+              <h3 className="text-sm font-semibold">{palette.name}</h3>
               <p className="text-[13px] text-muted-foreground">{palette.note}</p>
             </div>
             <span className="font-mono text-[11px] text-muted-foreground">

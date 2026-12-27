@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { DocsPage, DocsSection } from "@/components/docs/preview"
+import { DocsPage, DocsSection } from "@/components/docs/docs-page"
 import { motion } from "@/lib/tokens"
 
 export const metadata: Metadata = {
@@ -13,7 +13,7 @@ export default function MotionPage() {
       title="Motion"
       description="Short ease-out hovers. Reveals decelerate on a long curve. Only Tidy takes its time."
     >
-      <DocsSection>
+      <DocsSection title="Presets">
         <div className="overflow-hidden rounded-xl border">
           <div className="grid grid-cols-[1fr_7rem_9rem_1fr] gap-2 border-b bg-muted/50 px-4 py-2 font-mono text-[11px] text-muted-foreground">
             <span>Name</span>

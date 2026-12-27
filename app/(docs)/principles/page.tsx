@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { DocsPage } from "@/components/docs/preview"
+import { DocsPage, DocsSection } from "@/components/docs/docs-page"
 
 export const metadata: Metadata = {
   title: "Principles",
@@ -65,24 +65,12 @@ export default function PrinciplesPage() {
       title="Principles"
       description="Linear’s craft bar, Geist’s restraint, Grabbit’s dual chrome. These are the rules the components exist to enforce."
     >
-      <ol className="flex flex-col">
-        {principles.map((item, index) => (
-          <li key={item.title} className="flex flex-col gap-2 border-b py-6 first:pt-0 last:border-b-0">
-            <div className="flex items-baseline justify-between gap-4">
-              <h2 className="text-sm font-semibold">
-                <span className="mr-2 font-mono text-[11px] text-muted-foreground">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                {item.title}
-              </h2>
-              <span className="text-[11px] text-muted-foreground">{item.source}</span>
-            </div>
-            <p className="max-w-2xl pl-7 text-sm leading-7 text-muted-foreground">
-              {item.body}
-            </p>
-          </li>
-        ))}
-      </ol>
+      {principles.map((item) => (
+        <DocsSection key={item.title} title={item.title}>
+          <p className="max-w-2xl text-sm leading-7 text-muted-foreground">{item.body}</p>
+          <p className="text-[11px] text-muted-foreground">From {item.source}</p>
+        </DocsSection>
+      ))}
     </DocsPage>
   )
 }
