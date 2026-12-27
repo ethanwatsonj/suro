@@ -1,9 +1,27 @@
 "use client"
 
-import type { ReactNode } from "react"
+import { useState, type ReactNode } from "react"
 import { toast } from "sonner"
-import { SearchIcon } from "lucide-react"
+import { ChevronDownIcon, FolderIcon, SearchIcon } from "lucide-react"
 
+import {
+  SoftControlPreview,
+  ContextMenuPreview,
+  TagPreview,
+  SidebarNavPreview,
+  ResizeHandlePreview,
+  InlineEditPreview,
+  ShortcutInputPreview,
+  ToolPillPreview,
+  ColorSwatchesPreview,
+  LevelPickerPreview,
+  AlertPreview,
+  EmptyPreview,
+  DropOverlayPreview,
+  PromptInputPreview,
+  ShimmerTextPreview,
+  SlideUpTextPreview,
+} from "@/components/docs/grabbit-previews"
 import type { ComponentSlug } from "@/lib/component-docs"
 
 import { Badge } from "@/components/ui/badge"
@@ -17,6 +35,7 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
+import { ComboInput } from "@/components/ui/combo-input"
 import {
   Dialog,
   DialogContent,
@@ -43,6 +62,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { Kbd, KbdGroup } from "@/components/ui/kbd"
 import { Skeleton } from "@/components/ui/skeleton"
+import { SuggestInput } from "@/components/ui/suggest-input"
 import { Switch } from "@/components/ui/switch"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
@@ -53,12 +73,64 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 
+function ComboInputPreview() {
+  const [options, setOptions] = useState(["Apple", "Grabbit", "Autumn"])
+  const [project, setProject] = useState("Apple")
+
+  function choose(name: string) {
+    setProject(name)
+    setOptions((all) => (all.includes(name) ? all : [...all, name]))
+  }
+
+  return (
+    <div className="flex flex-col items-start gap-3">
+      <ComboInput
+        aria-label="Project"
+        menuLabel="Choose project"
+        icon={<FolderIcon />}
+        value={project}
+        onValueChange={choose}
+        options={options}
+        suggestions={["Grabbit"]}
+        onClear={() => setProject("")}
+        onCreate={() => choose(`Project ${options.length + 1}`)}
+      />
+      <ComboInput
+        aria-label="Project, read only"
+        icon={<FolderIcon />}
+        value="Grabbit"
+        onValueChange={() => {}}
+        options={[]}
+        readOnly
+      />
+    </div>
+  )
+}
+
+function SuggestInputPreview() {
+  const [name, setName] = useState("autumn")
+
+  return (
+    <div className="flex w-full max-w-60 pb-8">
+      <SuggestInput
+        aria-label="File name"
+        placeholder="Name"
+        value={name}
+        onValueChange={setName}
+        suggestion="Autumn Scene"
+      />
+    </div>
+  )
+}
+
 export const previews = {
+  "combo-input": <ComboInputPreview />,
+  "suggest-input": <SuggestInputPreview />,
   button: (
     <div className="flex flex-wrap items-center justify-center gap-2">
       <Button>Primary</Button>
       <Button variant="secondary">Secondary</Button>
-      <Button variant="outline">Outline</Button>
+      <Button variant="solid">Solid</Button>
       <Button variant="ghost">Ghost</Button>
       <Button variant="destructive">Destructive</Button>
       <Button>
@@ -113,24 +185,42 @@ export const previews = {
       <Badge variant="secondary">Secondary</Badge>
       <Badge variant="outline">Outline</Badge>
       <Badge variant="destructive">Destructive</Badge>
+      <Badge variant="success">Connected</Badge>
+      <Badge variant="info">In use</Badge>
+      <Badge variant="warning">Needs key</Badge>
+      <Badge variant="off">Off</Badge>
     </div>
   ),
   card: (
-    <Card className="w-full max-w-sm">
-      <CardHeader>
-        <CardTitle>Capture library</CardTitle>
-        <CardDescription>Content surfaces stay quiet. Primary is punctuation.</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <p className="text-muted-foreground">
-          Neutral fills, generous space, one action that matters.
-        </p>
-      </CardContent>
-      <CardFooter>
-        <Button>Open library</Button>
-        <Button variant="ghost">Dismiss</Button>
-      </CardFooter>
-    </Card>
+    <div className="flex w-full max-w-sm flex-col gap-3">
+      <Card className="w-full max-w-sm">
+        <CardHeader>
+          <CardTitle>Capture library</CardTitle>
+          <CardDescription>Content surfaces stay quiet. Primary is punctuation.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <p className="text-muted-foreground">
+            Neutral fills, generous space, one action that matters.
+          </p>
+        </CardContent>
+        <CardFooter>
+          <Button>Open library</Button>
+          <Button variant="ghost">Dismiss</Button>
+        </CardFooter>
+      </Card>
+      <Card size="sm" status="connected" active>
+        <CardHeader>
+          <CardTitle>Connected</CardTitle>
+          <CardDescription>In use now</CardDescription>
+        </CardHeader>
+      </Card>
+      <Card size="sm" status="disconnected">
+        <CardHeader>
+          <CardTitle>Not connected</CardTitle>
+          <CardDescription>Add a key to use it</CardDescription>
+        </CardHeader>
+      </Card>
+    </div>
   ),
   tabs: (
     <Tabs defaultValue="tokens">
@@ -155,7 +245,7 @@ export const previews = {
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <Button variant="outline">Cancel</Button>
+          <Button variant="secondary">Cancel</Button>
           <Button>Ship it</Button>
         </DialogFooter>
       </DialogContent>
@@ -163,8 +253,9 @@ export const previews = {
   ),
   "dropdown-menu": (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="outline" />}>
+      <DropdownMenuTrigger render={<Button variant="secondary" />}>
         Group by
+        <ChevronDownIcon />
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuGroup>
@@ -181,7 +272,7 @@ export const previews = {
   ),
   tooltip: (
     <Tooltip>
-      <TooltipTrigger render={<Button variant="outline" />}>Hover</TooltipTrigger>
+      <TooltipTrigger render={<Button variant="secondary" />}>Hover</TooltipTrigger>
       <TooltipContent>Short, and only when needed.</TooltipContent>
     </Tooltip>
   ),
@@ -200,10 +291,26 @@ export const previews = {
   ),
   toast: (
     <Button
-      variant="outline"
+      variant="secondary"
       onClick={() => toast("Capture saved", { description: "Copied to clipboard." })}
     >
       Show toast
     </Button>
   ),
+  "soft-control": <SoftControlPreview />,
+  "context-menu": <ContextMenuPreview />,
+  "tag": <TagPreview />,
+  "sidebar-nav": <SidebarNavPreview />,
+  "resize-handle": <ResizeHandlePreview />,
+  "inline-edit": <InlineEditPreview />,
+  "shortcut-input": <ShortcutInputPreview />,
+  "tool-pill": <ToolPillPreview />,
+  "color-swatches": <ColorSwatchesPreview />,
+  "level-picker": <LevelPickerPreview />,
+  "alert": <AlertPreview />,
+  "empty": <EmptyPreview />,
+  "drop-overlay": <DropOverlayPreview />,
+  "prompt-input": <PromptInputPreview />,
+  "shimmer-text": <ShimmerTextPreview />,
+  "slide-up-text": <SlideUpTextPreview />,
 } as const satisfies Record<ComponentSlug, ReactNode>

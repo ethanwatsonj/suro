@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tag",
+  "title": "Tag",
+  "description": "Tags are bordered and removable. Meta chips are flat, read-only label and value pairs.",
+  "dependencies": [
+    "cn@^0.3.0",
+    "lucide-react@^1.45.0"
+  ],
+  "registryDependencies": [
+    "@suro/theme"
+  ],
+  "files": [
+    {
+      "path": "components/ui/tag.tsx",
+      "content": "import { cn } from \"cn\"\nimport { XIcon } from \"lucide-react\"\n\n/** Bordered pill with an optional kind label and remove button. */\nfunction Tag({\n  kind,\n  onRemove,\n  removeLabel = \"Remove\",\n  className,\n  children,\n  ...props\n}: React.ComponentProps<\"span\"> & {\n  kind?: React.ReactNode\n  onRemove?: () => void\n  removeLabel?: string\n}) {\n  return (\n    <span\n      data-slot=\"tag\"\n      className={cn(\n        \"inline-flex items-center gap-1.5 rounded-md border border-input bg-secondary px-2 py-1 text-[13px] leading-tight text-foreground\",\n        className\n      )}\n      {...props}\n    >\n      {kind ? <span className=\"text-tertiary-foreground\">{kind}</span> : null}\n      <span>{children}</span>\n      {onRemove ? (\n        <button\n          type=\"button\"\n          aria-label={removeLabel}\n          onClick={onRemove}\n          className=\"-mr-0.5 rounded-sm p-0.5 text-tertiary-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring\"\n        >\n          <XIcon className=\"size-3\" />\n        </button>\n      ) : null}\n    </span>\n  )\n}\n\n/** Flat label and value pair for read-only metadata. */\nfunction MetaChip({\n  label,\n  className,\n  children,\n  ...props\n}: React.ComponentProps<\"span\"> & { label: React.ReactNode }) {\n  return (\n    <span\n      data-slot=\"meta-chip\"\n      className={cn(\n        \"inline-flex items-center gap-1 rounded-sm bg-muted px-2 py-[3px] text-[13px] leading-tight\",\n        className\n      )}\n      {...props}\n    >\n      <span className=\"text-tertiary-foreground\">{label}</span>\n      <span className=\"text-muted-foreground\">{children}</span>\n    </span>\n  )\n}\n\nexport { MetaChip, Tag }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -3,6 +3,13 @@
   "name": "separator",
   "title": "Separator",
   "description": "Soft dividing line.",
+  "dependencies": [
+    "@base-ui/react@^1.8.0",
+    "cn@^0.3.0"
+  ],
+  "registryDependencies": [
+    "@suro/theme"
+  ],
   "files": [
     {
       "path": "components/ui/separator.tsx",

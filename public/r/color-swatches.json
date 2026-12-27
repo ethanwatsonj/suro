@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "color-swatches",
+  "title": "Color Swatches",
+  "description": "Annotation colors, all 600 solids, with an optional custom color.",
+  "dependencies": [
+    "@base-ui/react@^1.8.0",
+    "cn@^0.3.0"
+  ],
+  "registryDependencies": [
+    "@suro/theme"
+  ],
+  "files": [
+    {
+      "path": "components/ui/color-swatches.tsx",
+      "content": "\"use client\"\n\nimport { Radio } from \"@base-ui/react/radio\"\nimport { RadioGroup } from \"@base-ui/react/radio-group\"\nimport { cn } from \"cn\"\n\nconst annotationColors = [\n  { name: \"Tomato\", value: \"#ff4a45\" },\n  { name: \"Tangerine\", value: \"#ff8a38\" },\n  { name: \"Gold\", value: \"#f0a800\" },\n  { name: \"Sage\", value: \"#2ec87a\" },\n  { name: \"Peacock\", value: \"#00b4d4\" },\n  { name: \"Blue\", value: \"#9bcaf6\" },\n  { name: \"Grape\", value: \"#9d66f0\" },\n  { name: \"Flamingo\", value: \"#f04e88\" },\n]\n\n/** Pick one color. `custom` adds a rainbow swatch that opens the system picker. */\nfunction ColorSwatches({\n  value,\n  onValueChange,\n  colors = annotationColors,\n  custom = false,\n  label = \"Color\",\n  className,\n}: {\n  value: string\n  onValueChange: (value: string) => void\n  colors?: { name: string; value: string }[]\n  custom?: boolean\n  label?: string\n  className?: string\n}) {\n  const isCustom = !colors.some(\n    (color) => color.value.toLowerCase() === value.toLowerCase()\n  )\n\n  return (\n    <div data-slot=\"color-swatches\" className={cn(\"flex flex-wrap items-center gap-1.5\", className)}>\n      <RadioGroup\n        aria-label={label}\n        value={value.toLowerCase()}\n        onValueChange={(next) => onValueChange(String(next))}\n        className=\"contents\"\n      >\n        {colors.map((color) => (\n          <Radio.Root\n            key={color.value}\n            value={color.value.toLowerCase()}\n            aria-label={color.name}\n            title={color.name}\n            className=\"grid size-7 place-items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring data-checked:[&>span]:ring-2\"\n          >\n            <span\n              className=\"size-4 rounded-full ring-foreground inset-ring-[0.5px] inset-ring-black/12\"\n              style={{ backgroundColor: color.value }}\n            />\n          </Radio.Root>\n        ))}\n      </RadioGroup>\n      {custom ? (\n        <label\n          title=\"Custom\"\n          className=\"relative grid size-7 place-items-center rounded-full has-focus-visible:ring-2 has-focus-visible:ring-ring\"\n        >\n          <input\n            type=\"color\"\n            aria-label={`Custom ${label.toLowerCase()}`}\n            value={/^#[0-9a-f]{6}$/i.test(value) ? value : \"#000000\"}\n            onChange={(event) => onValueChange(event.target.value)}\n            className=\"absolute inset-0 size-full cursor-pointer opacity-0\"\n          />\n          <span\n            className={cn(\n              \"size-4 rounded-full bg-[conic-gradient(from_90deg,var(--ds-tomato-600),var(--ds-gold-600),var(--ds-sage-600),var(--ds-blue-600),var(--ds-grape-600),var(--ds-tomato-600))] ring-foreground\",\n              isCustom && \"ring-2\"\n            )}\n          />\n        </label>\n      ) : null}\n    </div>\n  )\n}\n\nexport { annotationColors, ColorSwatches }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

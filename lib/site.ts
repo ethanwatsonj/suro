@@ -2,7 +2,7 @@ export const site = {
   name: "Suro",
   title: "Suro",
   description:
-    "A personal design system. Headless React, Geist type, Linear craft.",
+    "A personal design system that mirrors Grabbit for desktop. Headless React, Geist type, quiet chrome.",
   registryName: "suro",
   registryUrl:
     process.env.NEXT_PUBLIC_REGISTRY_URL ??

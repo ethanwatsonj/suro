@@ -41,7 +41,10 @@ export default async function ComponentPage({
         <ComponentPreview slug={slug as ComponentSlug} />
       </DocsSection>
       <DocsSection title="Install">
-        <CodeBlock code={`npx shadcn@latest add @${site.registryName}/${slug}`} />
+        {/* The toast page documents the registry item named after its library. */}
+        <CodeBlock
+          code={`npx shadcn@latest add @${site.registryName}/${slug === "toast" ? "sonner" : slug}`}
+        />
       </DocsSection>
       <DocsSection title="Usage">
         <CodeBlock code={doc.usage} />

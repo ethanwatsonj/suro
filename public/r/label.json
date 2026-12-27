@@ -3,6 +3,12 @@
   "name": "label",
   "title": "Label",
   "description": "Form label.",
+  "dependencies": [
+    "cn@^0.3.0"
+  ],
+  "registryDependencies": [
+    "@suro/theme"
+  ],
   "files": [
     {
       "path": "components/ui/label.tsx",

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drop-overlay",
+  "title": "Drop Overlay",
+  "description": "Shown over a pane while files are dragged across it. The parent must be positioned.",
+  "dependencies": [
+    "cn@^0.3.0"
+  ],
+  "registryDependencies": [
+    "@suro/theme"
+  ],
+  "files": [
+    {
+      "path": "components/ui/drop-overlay.tsx",
+      "content": "import { cn } from \"cn\"\n\n/** Covers its positioned parent while files are dragged over it. */\nfunction DropOverlay({\n  icon,\n  title,\n  hint,\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"div\">, \"title\"> & {\n  icon?: React.ReactNode\n  title: React.ReactNode\n  hint?: React.ReactNode\n}) {\n  return (\n    <div\n      data-slot=\"drop-overlay\"\n      className={cn(\n        \"pointer-events-none absolute inset-3 z-30 flex flex-col items-center justify-center gap-1 rounded-lg border-[1.5px] border-dashed border-interactive/55 bg-[color-mix(in_srgb,var(--interactive)_8%,color-mix(in_srgb,var(--background)_86%,transparent))] text-center backdrop-blur-xs\",\n        className\n      )}\n      {...props}\n    >\n      {icon ? <div className=\"text-interactive dark:text-ds-blue-600 [&>svg]:size-5\">{icon}</div> : null}\n      <p className=\"text-sm font-medium text-foreground\">{title}</p>\n      {hint ? <p className=\"text-[13px] text-muted-foreground\">{hint}</p> : null}\n    </div>\n  )\n}\n\nexport { DropOverlay }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

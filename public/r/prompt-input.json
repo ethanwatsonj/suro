@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "prompt-input",
+  "title": "Prompt Input",
+  "description": "Chat composer and messages. Enter sends, Shift+Enter adds a line.",
+  "dependencies": [
+    "cn@^0.3.0",
+    "lucide-react@^1.45.0"
+  ],
+  "registryDependencies": [
+    "@suro/theme"
+  ],
+  "files": [
+    {
+      "path": "components/ui/prompt-input.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { ArrowUpIcon } from \"lucide-react\"\n\n/** Chat composer. Enter sends, Shift+Enter adds a line. */\nfunction PromptInput({\n  onSend,\n  label = \"Message\",\n  placeholder,\n  disabled = false,\n  className,\n  children,\n}: {\n  onSend: (text: string) => void\n  label?: string\n  placeholder?: string\n  disabled?: boolean\n  className?: string\n  /** Controls for the left side of the bottom bar. */\n  children?: React.ReactNode\n}) {\n  const [text, setText] = React.useState(\"\")\n\n  function send() {\n    const message = text.trim()\n    if (!message || disabled) return\n    onSend(message)\n    setText(\"\")\n  }\n\n  return (\n    <form\n      data-slot=\"prompt-input\"\n      onSubmit={(event) => {\n        event.preventDefault()\n        send()\n      }}\n      className={cn(\n        \"flex w-full flex-col gap-2 rounded-[12px] border bg-card px-3 pt-3 pb-2.5 shadow-subtle has-[textarea:focus-visible]:border-ring has-[textarea:focus-visible]:ring-3 has-[textarea:focus-visible]:ring-ring/50\",\n        className\n      )}\n    >\n      <textarea\n        aria-label={label}\n        placeholder={placeholder}\n        disabled={disabled}\n        rows={3}\n        value={text}\n        onChange={(event) => setText(event.target.value)}\n        onKeyDown={(event) => {\n          if (event.key !== \"Enter\" || event.shiftKey || event.nativeEvent.isComposing) return\n          event.preventDefault()\n          send()\n        }}\n        className=\"field-sizing-content max-h-[180px] min-h-16 w-full resize-none bg-transparent text-sm leading-[1.45] outline-none placeholder:text-muted-foreground disabled:opacity-70\"\n      />\n      <div className=\"flex min-h-7 items-center gap-2\">\n        <div className=\"flex min-w-0 flex-1 items-center gap-1.5\">{children}</div>\n        <button\n          type=\"submit\"\n          aria-label=\"Send\"\n          disabled={disabled || text.trim() === \"\"}\n          className=\"grid size-7 shrink-0 place-items-center rounded-md bg-ds-neutral-1000 text-ds-neutral-100 outline-none hover:bg-ds-neutral-900 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-35 dark:bg-ds-neutral-100 dark:text-ds-neutral-1000 dark:hover:bg-ds-neutral-200\"\n        >\n          <ArrowUpIcon className=\"size-[15px]\" />\n        </button>\n      </div>\n    </form>\n  )\n}\n\n/** User messages sit in a light blue bubble; replies are plain text. */\nfunction ChatMessage({\n  from,\n  className,\n  ...props\n}: React.ComponentProps<\"div\"> & { from: \"user\" | \"assistant\" }) {\n  return (\n    <div\n      data-slot=\"chat-message\"\n      className={cn(\n        \"text-sm leading-[1.45] text-foreground\",\n        from === \"user\"\n          ? \"max-w-[70%] self-end rounded-lg bg-ds-blue-200 px-3 py-2.5 dark:bg-ds-blue-700/20\"\n          : \"self-stretch\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { ChatMessage, PromptInput }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

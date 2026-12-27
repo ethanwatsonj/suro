@@ -16,7 +16,7 @@ export function HomeGrid() {
         return (
           <li
             key={item.href}
-            className="relative flex aspect-square w-full min-w-0 items-center justify-center self-stretch bg-background"
+            className="relative flex aspect-square w-full min-w-0 items-center justify-center self-stretch bg-content"
           >
             <Link
               href={item.href}

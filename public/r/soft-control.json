@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "soft-control",
+  "title": "Soft Control",
+  "description": "The quiet labelled trigger behind Group by and Sort. Use it to open a dropdown menu. The small size lines up with icon buttons.",
+  "dependencies": [
+    "cn@^0.3.0",
+    "lucide-react@^1.45.0"
+  ],
+  "registryDependencies": [
+    "@suro/theme"
+  ],
+  "files": [
+    {
+      "path": "components/ui/soft-control.tsx",
+      "content": "import { cn } from \"cn\"\nimport { ChevronDownIcon } from \"lucide-react\"\n\n/** Quiet labelled trigger. Pass it to a menu trigger's `render` prop. */\nfunction SoftControl({\n  label,\n  value,\n  size = \"default\",\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"button\">, \"value\"> & {\n  label?: React.ReactNode\n  value?: React.ReactNode\n  size?: \"default\" | \"sm\"\n}) {\n  return (\n    <button\n      type=\"button\"\n      data-slot=\"soft-control\"\n      className={cn(\n        \"inline-flex max-w-full min-w-0 items-center gap-1.5 rounded-md border border-input bg-secondary text-sm text-foreground transition-colors duration-[120ms] ease-out outline-none hover:bg-accent focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40 aria-expanded:bg-accent\",\n        size === \"sm\" ? \"h-6 px-2\" : \"h-[27px] px-2.5\",\n        className\n      )}\n      {...props}\n    >\n      {label ? <span className=\"shrink-0 text-muted-foreground\">{label}</span> : null}\n      {value ? <span className=\"min-w-0 truncate\">{value}</span> : null}\n      <ChevronDownIcon aria-hidden className=\"size-3.5 shrink-0 text-muted-foreground\" />\n    </button>\n  )\n}\n\nexport { SoftControl }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

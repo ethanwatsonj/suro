@@ -36,10 +36,10 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
                   href={item.href}
                   onClick={onNavigate}
                   className={cn(
-                    "rounded-md px-2 py-1.5 text-[13px] transition-colors duration-100",
+                    "rounded-md px-2 py-1.5 text-[13px] transition-colors duration-[120ms] ease-out",
                     active
-                      ? "bg-muted font-medium text-foreground"
-                      : "text-muted-foreground hover:bg-muted/70 hover:text-foreground"
+                      ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
+                      : "text-muted-foreground hover:bg-muted/75 hover:text-foreground"
                   )}
                 >
                   {item.title}
@@ -78,7 +78,7 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
         </div>
       </aside>
 
-      <div className="flex min-w-0 flex-col">
+      <div className="flex min-w-0 flex-col bg-content">
         <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b bg-background/80 px-4 backdrop-blur-sm lg:hidden">
           <Link href="/" className="text-sm font-semibold tracking-tight">
             {site.name}

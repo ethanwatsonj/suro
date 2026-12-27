@@ -5,15 +5,15 @@ export const tints = [
 export type Tint = (typeof tints)[number]
 
 export const tintRoles: Record<Tint, string> = {
-  100: "Default background",
-  200: "Hover background",
-  300: "Active / selected fill",
-  400: "Default border",
-  500: "Focus ring / hover border",
-  600: "Solid / brand stop",
-  700: "Pressed solid, primary accent",
-  800: "Hover high-contrast fill",
-  900: "Secondary text and icons",
+  100: "Cards, menus, and soft control fills",
+  200: "Window and sidebar background",
+  300: "Hover and selected fills, default border",
+  400: "Soft control border",
+  500: "Tertiary text",
+  600: "Primary button, brand and annotation solid",
+  700: "Interactive accent, secondary text",
+  800: "Status text",
+  900: "Tooltips and dark fills",
   1000: "Primary text and icons",
 }
 
@@ -38,18 +38,18 @@ export const palettes = [
   {
     id: "blue",
     name: "Blue",
-    note: "Brand. Primary interactive is 700, not the solid 600.",
+    note: "Primary buttons are 600 with dark text. Switches, checkboxes, and links use 700.",
     swatches: {
-      100: "#EEF3FF",
-      200: "#D9E4FF",
-      300: "#B8CCFF",
-      400: "#8FABFF",
-      500: "#6E95FF",
-      600: "#5080FF",
-      700: "#3B66E0",
-      800: "#2C4FB5",
-      900: "#1E3785",
-      1000: "#122152",
+      100: "#ECF7FE",
+      200: "#DCEEFC",
+      300: "#C7E3FA",
+      400: "#B2D8F8",
+      500: "#A6D1F7",
+      600: "#9BCAF6",
+      700: "#0870B5",
+      800: "#00558A",
+      900: "#003C61",
+      1000: "#00243D",
     },
   },
   {
@@ -193,20 +193,51 @@ export const spacing = [
 ] as const
 
 export const radii = [
-  { name: "sm", px: 4, use: "Chips, handles, swatches, checkboxes" },
-  { name: "md", px: 8, use: "Buttons, inputs, hover states, soft controls" },
-  { name: "lg", px: 12, use: "Floating panels, menus, cards, dialogs" },
+  { name: "sm", px: 2, use: "Checkboxes, key badges, status chips" },
+  { name: "md", px: 4, use: "Buttons, inputs, rows, soft controls, cards" },
+  { name: "lg", px: 6, use: "Floating panels, menus, dialogs, toasts" },
+] as const
+
+export const elevations = [
+  { name: "Subtle", className: "shadow-subtle", spec: "1px / 2px / 6%", use: "Switch thumbs and small raised parts." },
+  { name: "Panel", className: "shadow-panel", spec: "1px / 6px / 18%", use: "Resting floating chrome and toasts." },
+  { name: "Panel raised", className: "shadow-panel-raised", spec: "2px / 10px / 45%", use: "Dragging or preview cards." },
+  { name: "Menu", className: "shadow-menu", spec: "14px / 28px / 12% + 2px / 4px / 6%", use: "Dropdowns, popovers, and dialogs." },
 ] as const
 
 export const motion = [
-  { name: "Hover", duration: "100–120ms", easing: "ease-out", use: "Rows, chips, dropdown items" },
-  { name: "Panel in", duration: "200ms", easing: "ease-out", use: "Toast, dialog, popover" },
-  { name: "Panel out", duration: "250ms", easing: "ease-in", use: "Dismiss" },
-  { name: "Spring", duration: "320–450ms", easing: "spring 0.78–0.82", use: "Playful moments only" },
+  { name: "Hover", duration: "100–120ms", easing: "ease-out", use: "Rows, buttons, dropdown items" },
+  { name: "Switch", duration: "150ms", easing: "ease", use: "Switch track and thumb" },
+  { name: "Bar in", duration: "220ms", easing: "ease-in-out", use: "Library bars arriving" },
+  { name: "Reveal", duration: "240–280ms", easing: "0.22, 1, 0.36, 1", use: "Sidebar groups, tool pill accessories, name suggestions" },
+  { name: "Tidy expand", duration: "500ms", easing: "0.33, 0, 0.12, 1", use: "Tidy cards opening" },
+] as const
+
+export const semantics = [
+  { name: "Background", token: "background", grabbit: "--bg" },
+  { name: "Content", token: "content", grabbit: "--content-bg" },
+  { name: "Surface / panel", token: "surface", grabbit: "--surface" },
+  { name: "Elevated", token: "card", grabbit: "--surface-elevated" },
+  { name: "Border", token: "border", grabbit: "--border" },
+  { name: "Soft border", token: "input", grabbit: "--soft-border" },
+  { name: "Soft control", token: "secondary", grabbit: "--soft-fill" },
+  { name: "Soft hover", token: "accent", grabbit: "--soft-fill-hovered" },
+  { name: "Selection", token: "muted", grabbit: "--list-selection" },
+  { name: "Sidebar active", token: "sidebar-accent", grabbit: "--sidebar-active" },
+  { name: "Primary button", token: "primary", grabbit: "--blue-600" },
+  { name: "Interactive accent", token: "interactive", grabbit: "--primary" },
+  { name: "Danger", token: "destructive", grabbit: "--danger" },
+  { name: "Text", token: "foreground", grabbit: "--text" },
+  { name: "Text secondary", token: "muted-foreground", grabbit: "--text-secondary" },
+  { name: "Text tertiary", token: "tertiary-foreground", grabbit: "--text-tertiary" },
+  { name: "Status OK", token: "success", grabbit: "--status-ok-bg" },
+  { name: "Status warn", token: "warning", grabbit: "--status-warn-bg" },
+  { name: "Status info", token: "info", grabbit: "--status-info-bg" },
+  { name: "Status off", token: "off", grabbit: "--status-off-bg" },
 ] as const
 
 export const gradients = [
   { name: "Warm", from: "#FFAF66", to: "#F04E88" },
-  { name: "Cool", from: "#33CEED", to: "#3B66E0" },
-  { name: "Midnight", from: "#1E3785", to: "#171717" },
+  { name: "Cool", from: "#33CEED", to: "#0870B5" },
+  { name: "Midnight", from: "#003C61", to: "#171717" },
 ] as const

@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 
 import { DocsPage, DocsSection } from "@/components/docs/preview"
-import { radii, spacing } from "@/lib/tokens"
+import { elevations, radii, spacing } from "@/lib/tokens"
+import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = {
   title: "Materials",
@@ -18,7 +19,7 @@ export default function MaterialsPage() {
           {radii.map((item) => (
             <div key={item.name} className="flex flex-col gap-3 rounded-xl border bg-card p-4">
               <div
-                className="size-16 bg-primary/15 ring-1 ring-primary/30"
+                className="size-16 bg-primary/40 ring-1 ring-primary"
                 style={{ borderRadius: item.px }}
               />
               <div>
@@ -45,7 +46,7 @@ export default function MaterialsPage() {
               <span className="w-10 font-mono text-[12px] text-muted-foreground">
                 {item.name}
               </span>
-              <div className="h-2 bg-primary" style={{ width: item.px }} />
+              <div className="h-2 bg-interactive" style={{ width: item.px }} />
               <span className="ml-auto font-mono text-[12px] text-muted-foreground">
                 {item.px}px
               </span>
@@ -56,18 +57,14 @@ export default function MaterialsPage() {
 
       <DocsSection title="Elevation">
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-xl bg-card p-6 shadow-panel ring-1 ring-foreground/10">
-            <p className="text-sm font-medium">Panel</p>
-            <p className="mt-1 text-[13px] text-muted-foreground">
-              Resting floating chrome. 1px / 6px / 18%.
-            </p>
-          </div>
-          <div className="rounded-xl bg-card p-6 shadow-panel-raised ring-1 ring-foreground/10">
-            <p className="text-sm font-medium">Panel raised</p>
-            <p className="mt-1 text-[13px] text-muted-foreground">
-              Dragging or preview cards. 2px / 10px / 45%.
-            </p>
-          </div>
+          {elevations.map((item) => (
+            <div key={item.name} className={cn("rounded-lg border bg-surface p-6", item.className)}>
+              <p className="text-sm font-medium">{item.name}</p>
+              <p className="mt-1 text-[13px] text-muted-foreground">
+                {item.use} {item.spec}.
+              </p>
+            </div>
+          ))}
         </div>
       </DocsSection>
     </DocsPage>

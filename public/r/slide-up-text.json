@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slide-up-text",
+  "title": "Slide Up Text",
+  "description": "New text slides up into place in 280ms when a suggestion is accepted.",
+  "dependencies": [
+    "cn@^0.3.0"
+  ],
+  "registryDependencies": [
+    "@suro/theme"
+  ],
+  "files": [
+    {
+      "path": "components/ui/slide-up-text.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\n/** Slides new text up into place whenever `value` changes after mount. */\nfunction SlideUpText({\n  value,\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"span\">, \"children\"> & { value: string }) {\n  const [initial] = React.useState(value)\n  const [changed, setChanged] = React.useState(false)\n  if (!changed && value !== initial) setChanged(true)\n\n  return (\n    <span\n      data-slot=\"slide-up-text\"\n      className={cn(\"inline-flex max-w-full min-w-0 overflow-hidden align-bottom\", className)}\n      {...props}\n    >\n      <span\n        key={value}\n        className={cn(\n          \"block min-w-0 truncate\",\n          changed &&\n            \"animate-in duration-[280ms] ease-in-out fade-in-0 slide-in-from-bottom-full motion-reduce:animate-none\"\n        )}\n      >\n        {value}\n      </span>\n    </span>\n  )\n}\n\nexport { SlideUpText }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
