@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-menu",
+  "title": "Context Menu",
+  "description": "Right-click menu. No icons, one quiet header naming what it acts on.",
+  "dependencies": [
+    "@base-ui/react@^1.8.0",
+    "cn@^0.3.0"
+  ],
+  "registryDependencies": [
+    "@suro/theme",
+    "@suro/dropdown-menu"
+  ],
+  "files": [
+    {
+      "path": "components/ui/context-menu.tsx",
+      "content": "\"use client\"\n\nimport { ContextMenu as ContextMenuPrimitive } from \"@base-ui/react/context-menu\"\nimport { cn } from \"cn\"\n\nimport {\n  DropdownMenuItem as ContextMenuItem,\n  DropdownMenuSeparator as ContextMenuSeparator,\n  DropdownMenuShortcut as ContextMenuShortcut,\n} from \"@/components/ui/dropdown-menu\"\n\nfunction ContextMenu(props: ContextMenuPrimitive.Root.Props) {\n  return <ContextMenuPrimitive.Root {...props} />\n}\n\nfunction ContextMenuTrigger(props: ContextMenuPrimitive.Trigger.Props) {\n  return <ContextMenuPrimitive.Trigger data-slot=\"context-menu-trigger\" {...props} />\n}\n\nfunction ContextMenuContent({\n  className,\n  ...props\n}: ContextMenuPrimitive.Popup.Props) {\n  return (\n    <ContextMenuPrimitive.Portal>\n      <ContextMenuPrimitive.Positioner className=\"isolate z-50 outline-none\">\n        <ContextMenuPrimitive.Popup\n          data-slot=\"context-menu-content\"\n          className={cn(\n            \"flex max-h-(--available-height) w-max max-w-[280px] origin-(--transform-origin) flex-col gap-0.5 overflow-y-auto rounded-lg border bg-popover p-1.5 text-popover-foreground shadow-menu duration-100 outline-none data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0\",\n            className\n          )}\n          {...props}\n        />\n      </ContextMenuPrimitive.Positioner>\n    </ContextMenuPrimitive.Portal>\n  )\n}\n\n/** Quiet first line that says what the menu acts on, such as a file type. */\nfunction ContextMenuHeader({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"context-menu-header\"\n      className={cn(\n        \"px-2.5 pt-[5px] pb-[3px] text-[13px] leading-[1.3] font-medium tracking-[0.02em] whitespace-nowrap text-tertiary-foreground select-none\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuHeader,\n  ContextMenuItem,\n  ContextMenuSeparator,\n  ContextMenuShortcut,\n  ContextMenuTrigger,\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

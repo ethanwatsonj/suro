@@ -40,12 +40,12 @@ const principles = [
   {
     title: "Three radii, 4pt grid",
     source: "Grabbit",
-    body: "4, 8, and 12. xs through xxl on fours. If a value is not on the scale, it does not ship.",
+    body: "2, 4, and 6. xs through xxl on fours. If a value is not on the scale, it does not ship.",
   },
   {
     title: "Motion is short",
     source: "Linear / Grabbit",
-    body: "Hovers are 100–120ms ease-out. Panels ease in and out. Springs are for delight, not for every row.",
+    body: "Hovers are 100–120ms ease-out. Reveals run 240–280ms and decelerate. Nothing bounces.",
   },
   {
     title: "Keyboard is first-class",

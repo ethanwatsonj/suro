@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "inline-edit",
+  "title": "Inline Edit",
+  "description": "Reads as text until clicked, then becomes a field. Enter or blur saves, Escape reverts.",
+  "dependencies": [
+    "cn@^0.3.0"
+  ],
+  "registryDependencies": [
+    "@suro/theme"
+  ],
+  "files": [
+    {
+      "path": "components/ui/inline-edit.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\n/** Plain text that becomes a field when clicked. */\nfunction InlineEdit({\n  value,\n  onValueChange,\n  label,\n  className,\n}: {\n  value: string\n  onValueChange: (value: string) => void\n  /** Names the field for screen readers, such as \"File name\". */\n  label: string\n  className?: string\n}) {\n  const [draft, setDraft] = React.useState<string | null>(null)\n  const cancelled = React.useRef(false)\n  const shared =\n    \"h-[27px] max-w-full min-w-0 rounded-md border px-1.5 text-left text-sm leading-[1.3] text-foreground outline-none\"\n\n  if (draft === null) {\n    return (\n      <button\n        type=\"button\"\n        data-slot=\"inline-edit\"\n        aria-label={`${label}: ${value}. Edit`}\n        onClick={() => setDraft(value)}\n        className={cn(\n          shared,\n          \"truncate border-transparent transition-colors duration-[120ms] ease-out hover:border-input hover:bg-secondary focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50\",\n          className\n        )}\n      >\n        {value}\n      </button>\n    )\n  }\n\n  return (\n    <input\n      autoFocus\n      data-slot=\"inline-edit\"\n      aria-label={label}\n      spellCheck={false}\n      value={draft}\n      onFocus={(event) => event.currentTarget.select()}\n      onChange={(event) => setDraft(event.target.value)}\n      onBlur={() => {\n        const next = draft.trim()\n        setDraft(null)\n        if (!cancelled.current && next && next !== value) onValueChange(next)\n        cancelled.current = false\n      }}\n      onKeyDown={(event) => {\n        if (event.nativeEvent.isComposing) return\n        if (event.key === \"Enter\") {\n          event.preventDefault()\n          event.currentTarget.blur()\n        } else if (event.key === \"Escape\") {\n          event.stopPropagation()\n          cancelled.current = true\n          event.currentTarget.blur()\n        }\n      }}\n      className={cn(\n        shared,\n        \"field-sizing-content border-input bg-secondary focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50\",\n        className\n      )}\n    />\n  )\n}\n\nexport { InlineEdit }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

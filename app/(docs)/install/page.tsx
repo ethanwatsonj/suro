@@ -12,7 +12,7 @@ export default function InstallPage() {
   return (
     <DocsPage
       title="Install"
-      description="Suro is a shadcn registry. Point your other projects at this site, then add components as source."
+      description="Suro is a shadcn registry. Your project needs Tailwind v4 and a components.json from shadcn init. Point it at this site, then add components as source."
     >
       <DocsSection title="1. Add the registry">
         <CodeBlock

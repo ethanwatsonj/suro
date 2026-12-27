@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "resize-handle",
+  "title": "Resize Handle",
+  "description": "Drag to resize the panel on its left. Arrow keys work too. The rule thickens while active.",
+  "dependencies": [
+    "cn@^0.3.0"
+  ],
+  "registryDependencies": [
+    "@suro/theme"
+  ],
+  "files": [
+    {
+      "path": "components/ui/resize-handle.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\n/** Divider that resizes the panel on its left by drag or arrow keys. */\nfunction ResizeHandle({\n  value,\n  onValueChange,\n  min,\n  max,\n  label,\n  className,\n}: {\n  /** Panel width in pixels. */\n  value: number\n  onValueChange: (value: number) => void\n  min: number\n  max: number\n  label: string\n  className?: string\n}) {\n  const start = React.useRef({ x: 0, value })\n  const [dragging, setDragging] = React.useState(false)\n  const resize = (next: number) =>\n    onValueChange(Math.round(Math.min(max, Math.max(min, next))))\n\n  return (\n    <div\n      role=\"separator\"\n      tabIndex={0}\n      aria-orientation=\"vertical\"\n      aria-label={label}\n      aria-valuenow={value}\n      aria-valuemin={min}\n      aria-valuemax={max}\n      data-slot=\"resize-handle\"\n      data-dragging={dragging || undefined}\n      onPointerDown={(event) => {\n        if (event.button !== 0) return\n        event.currentTarget.setPointerCapture(event.pointerId)\n        start.current = { x: event.clientX, value }\n        setDragging(true)\n      }}\n      onPointerMove={(event) => {\n        if (dragging) resize(start.current.value + event.clientX - start.current.x)\n      }}\n      onLostPointerCapture={() => setDragging(false)}\n      onKeyDown={(event) => {\n        const next = {\n          ArrowLeft: value - 16,\n          ArrowRight: value + 16,\n          Home: min,\n          End: max,\n        }[event.key]\n        if (next === undefined) return\n        event.preventDefault()\n        resize(next)\n      }}\n      className={cn(\n        \"group/resize relative z-2 -mr-[3px] flex w-[7px] shrink-0 cursor-col-resize touch-none justify-center outline-none select-none\",\n        className\n      )}\n    >\n      <span className=\"h-full w-px bg-sidebar-border transition-[width] duration-[120ms] ease-in-out group-focus-visible/resize:w-[3px] group-focus-visible/resize:bg-ring group-data-dragging/resize:w-[3px]\" />\n    </div>\n  )\n}\n\nexport { ResizeHandle }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

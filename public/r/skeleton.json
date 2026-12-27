@@ -3,6 +3,12 @@
   "name": "skeleton",
   "title": "Skeleton",
   "description": "Loading placeholder that follows content shape.",
+  "dependencies": [
+    "cn@^0.3.0"
+  ],
+  "registryDependencies": [
+    "@suro/theme"
+  ],
   "files": [
     {
       "path": "components/ui/skeleton.tsx",

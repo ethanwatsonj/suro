@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tool-pill",
+  "title": "Tool Pill",
+  "description": "Floating annotation toolbar. The active tool is a dark neutral fill, not blue.",
+  "dependencies": [
+    "@base-ui/react@^1.8.0",
+    "cn@^0.3.0"
+  ],
+  "registryDependencies": [
+    "@suro/theme"
+  ],
+  "files": [
+    {
+      "path": "components/ui/tool-pill.tsx",
+      "content": "\"use client\"\n\nimport { Toolbar } from \"@base-ui/react/toolbar\"\nimport { cn } from \"cn\"\n\n/** Floating toolbar. Give it an aria-label. */\nfunction ToolPill({ className, ...props }: Toolbar.Root.Props) {\n  return (\n    <Toolbar.Root\n      data-slot=\"tool-pill\"\n      className={cn(\n        \"inline-flex max-w-full items-center gap-0.5 rounded-lg bg-surface p-1.5 text-foreground shadow-panel\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction ToolPillButton({\n  active = false,\n  className,\n  ...props\n}: Toolbar.Button.Props & { active?: boolean }) {\n  return (\n    <Toolbar.Button\n      data-slot=\"tool-pill-button\"\n      aria-pressed={active}\n      className={cn(\n        \"grid size-8 shrink-0 place-items-center rounded-md text-[15px] font-medium outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-35 aria-pressed:bg-tooltip aria-pressed:text-white dark:aria-pressed:bg-ds-neutral-700 [&_svg:not([class*='size-'])]:size-[15px]\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction ToolPillSeparator({ className, ...props }: Toolbar.Separator.Props) {\n  return (\n    <Toolbar.Separator\n      data-slot=\"tool-pill-separator\"\n      className={cn(\"mx-1 h-5 w-px shrink-0 bg-foreground/12\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { ToolPill, ToolPillButton, ToolPillSeparator }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,6 +1,6 @@
 # Suro
 
-> A personal design system. Headless React, Geist type, Linear craft.
+> A personal design system that mirrors Grabbit for desktop. Headless React, Geist type, quiet chrome.
 
 ## Install in other projects
 
@@ -13,11 +13,12 @@ npx shadcn@latest add @suro/theme @suro/button
 
 - Craft is the product. Spacing, type, and states are the work.
 - Decide before decorating.
-- Neutral does the work. Color is punctuation. Primary is blue 700 (`#3B66E0`).
+- Neutral does the work. Color is punctuation. Primary is light blue 600 (`#9BCAF6`) with dark text. Switches, checkboxes, and links use `interactive`, blue 700 (`#0870B5`).
 - Dual chrome: floating tools are dense and elevated; content surfaces are quiet.
 - Suggest, never assume.
-- Three radii: 4 / 8 / 12. Spacing on a 4pt grid.
+- Three radii: 2 / 4 / 6. Spacing on a 4pt grid.
 - Motion is short: 100–120ms ease-out hovers.
+- Default button is `secondary` (soft bordered fill). Use `default` (blue) once per view and `solid` for neutral confirms.
 - Keyboard is first-class.
 - Use semantic tokens (`bg-primary`, `text-muted-foreground`). Never raw `bg-blue-500`.
 - Forms use FieldGroup + Field. Items live in their Group.

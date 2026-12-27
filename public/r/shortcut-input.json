@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shortcut-input",
+  "title": "Shortcut Input",
+  "description": "Click, then press the new keys. Escape cancels, Delete clears.",
+  "dependencies": [
+    "cn@^0.3.0"
+  ],
+  "registryDependencies": [
+    "@suro/theme",
+    "@suro/kbd"
+  ],
+  "files": [
+    {
+      "path": "components/ui/shortcut-input.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { Kbd, KbdGroup } from \"@/components/ui/kbd\"\n\nconst named: Record<string, string> = {\n  ArrowUp: \"↑\", ArrowDown: \"↓\", ArrowLeft: \"←\", ArrowRight: \"→\",\n  Space: \"Space\", Enter: \"↩\", Tab: \"⇥\", Backspace: \"⌫\", Delete: \"⌦\",\n  Minus: \"-\", Equal: \"=\", BracketLeft: \"[\", BracketRight: \"]\",\n  Backslash: \"\\\\\", Semicolon: \";\", Quote: \"'\", Comma: \",\", Period: \".\",\n  Slash: \"/\", Backquote: \"`\",\n}\n\n// Read the physical key, since Option and Shift change what event.key reports.\nfunction keyName(code: string) {\n  if (/^Key[A-Z]$/.test(code)) return code.slice(3)\n  if (/^Digit\\d$/.test(code)) return code.slice(5)\n  if (/^F\\d{1,2}$/.test(code)) return code\n  return named[code]\n}\n\n/** Shows a shortcut as keys. Click it, then press the new combination. */\nfunction ShortcutInput({\n  value,\n  onValueChange,\n  label,\n  className,\n}: {\n  /** Keys in order, such as [\"⇧\", \"⌘\", \"3\"]. Empty means unset. */\n  value: string[]\n  onValueChange: (value: string[]) => void\n  /** Names the action for screen readers, such as \"Grab screen\". */\n  label: string\n  className?: string\n}) {\n  const [recording, setRecording] = React.useState(false)\n\n  return (\n    <button\n      type=\"button\"\n      data-slot=\"shortcut-input\"\n      aria-label={\n        recording\n          ? `${label}: press the new shortcut`\n          : `${label}: ${value.join(\" \") || \"none\"}. Change shortcut`\n      }\n      onClick={() => setRecording((current) => !current)}\n      onBlur={() => setRecording(false)}\n      onKeyDown={(event) => {\n        if (!recording) return\n        const modified = event.metaKey || event.ctrlKey || event.altKey\n        // Plain Tab still moves focus, so recording never traps the keyboard.\n        if (event.code === \"Tab\" && !modified) return\n        event.preventDefault()\n        event.stopPropagation()\n        if (event.code === \"Escape\") {\n          setRecording(false)\n          return\n        }\n        if (!modified && !event.shiftKey && (event.code === \"Backspace\" || event.code === \"Delete\")) {\n          onValueChange([])\n          setRecording(false)\n          return\n        }\n        const key = keyName(event.code)\n        if (!key || (!modified && !/^F\\d/.test(key))) return\n        onValueChange([\n          ...(event.ctrlKey ? [\"⌃\"] : []),\n          ...(event.altKey ? [\"⌥\"] : []),\n          ...(event.shiftKey ? [\"⇧\"] : []),\n          ...(event.metaKey ? [\"⌘\"] : []),\n          key,\n        ])\n        setRecording(false)\n      }}\n      // Space activates a button on keyup, which would restart recording.\n      onKeyUp={(event) => {\n        if (event.code === \"Space\" && recording) event.preventDefault()\n      }}\n      className={cn(\n        \"inline-flex min-h-7 min-w-[88px] items-center justify-end rounded-sm border-[0.5px] border-transparent px-1.5 py-0.5 text-sm outline-none hover:border-border hover:bg-surface focus-visible:ring-2 focus-visible:ring-ring\",\n        recording && \"border-foreground bg-surface\",\n        !recording && value.length === 0 && \"opacity-70\",\n        className\n      )}\n    >\n      {recording ? (\n        <span className=\"text-muted-foreground\">Press keys…</span>\n      ) : value.length > 0 ? (\n        <KbdGroup className=\"gap-[3px]\">\n          {value.map((key) => (\n            <Kbd key={key}>{key}</Kbd>\n          ))}\n        </KbdGroup>\n      ) : (\n        <span className=\"text-muted-foreground\">None</span>\n      )}\n    </button>\n  )\n}\n\nexport { ShortcutInput }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

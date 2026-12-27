@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty",
+  "title": "Empty",
+  "description": "Title, one line of help, one action. Nothing else.",
+  "dependencies": [
+    "cn@^0.3.0"
+  ],
+  "registryDependencies": [
+    "@suro/theme"
+  ],
+  "files": [
+    {
+      "path": "components/ui/empty.tsx",
+      "content": "import { cn } from \"cn\"\n\n/** Centred empty state: optional icon, title, one line of help, one action. */\nfunction Empty({\n  icon,\n  title,\n  description,\n  className,\n  children,\n  ...props\n}: Omit<React.ComponentProps<\"div\">, \"title\"> & {\n  icon?: React.ReactNode\n  title: React.ReactNode\n  description?: React.ReactNode\n}) {\n  return (\n    <div\n      data-slot=\"empty\"\n      className={cn(\n        \"flex h-full flex-col items-center justify-center gap-3 p-6 text-center\",\n        className\n      )}\n      {...props}\n    >\n      {icon ? <div className=\"text-muted-foreground [&>svg]:size-6\">{icon}</div> : null}\n      <h2 className=\"text-lg leading-tight font-semibold text-foreground\">{title}</h2>\n      {description ? (\n        <p className=\"max-w-[280px] text-[13px] text-muted-foreground\">{description}</p>\n      ) : null}\n      {children}\n    </div>\n  )\n}\n\nexport { Empty }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

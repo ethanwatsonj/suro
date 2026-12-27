@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "level-picker",
+  "title": "Level Picker",
+  "description": "A few fixed steps instead of a slider. Grabbit uses it for dim and blur.",
+  "dependencies": [
+    "@base-ui/react@^1.8.0",
+    "cn@^0.3.0"
+  ],
+  "registryDependencies": [
+    "@suro/theme"
+  ],
+  "files": [
+    {
+      "path": "components/ui/level-picker.tsx",
+      "content": "\"use client\"\n\nimport { Radio } from \"@base-ui/react/radio\"\nimport { RadioGroup } from \"@base-ui/react/radio-group\"\nimport { cn } from \"cn\"\n\n/** A few fixed steps shown as blocks, for settings like dim or blur. */\nfunction LevelPicker({\n  value,\n  onValueChange,\n  levels,\n  label,\n  className,\n}: {\n  value: number\n  onValueChange: (value: number) => void\n  levels: { value: number; label: string }[]\n  label: string\n  className?: string\n}) {\n  return (\n    <RadioGroup\n      data-slot=\"level-picker\"\n      aria-label={label}\n      value={value}\n      onValueChange={(next) => onValueChange(Number(next))}\n      className={cn(\"grid h-5 w-full auto-cols-fr grid-flow-col gap-1\", className)}\n    >\n      {levels.map((level) => (\n        <Radio.Root\n          key={level.value}\n          value={level.value}\n          aria-label={level.label}\n          title={level.label}\n          className=\"bg-[color-mix(in_srgb,var(--foreground)_16%,var(--surface))] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 data-checked:bg-interactive\"\n        />\n      ))}\n    </RadioGroup>\n  )\n}\n\nexport { LevelPicker }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
